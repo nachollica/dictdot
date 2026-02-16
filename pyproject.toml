@@ -82,10 +82,15 @@ exclude = [".venv/"]
 docstring-code-format = true
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]
-ignore = ["E203", "E501"]
+select = [
+    "A", "B", "E", "F", "I", "N", "Q", "S", "T",
+    "SIM", "PIE", "UP", "PLW", "SLF", "TCH", "INP",
+]
+ignore = ["E731", "SIM118"]
+[tool.ruff.lint.per-file-ignores]
+"src/tests/*" = ["S", "SLF001", "INP001"]
 
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.9"
 ignore_missing_imports = true
 exclude = [".venv/"]
