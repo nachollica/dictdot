@@ -1,6 +1,7 @@
 __pycache__/
 *.bak.py
 
+large-file.json
 dist/
 
 *~

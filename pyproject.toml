@@ -6,7 +6,11 @@ readme = { file = "README.md", content-type = "text/markdown" }
 authors = [
     { name = "Ignacio Gonzalez", email = "nachollica@gmail.com" }
 ]
-license = { file = "LICENSE" }
+license = "MIT"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
 requires-python = ">=3.8"
 dependencies = []
 
@@ -20,7 +24,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/nachollica/dictdot"
+GitHub = "https://github.com/nachollica/dictdot"
+License = "https://github.com/nachollica/dictdot/blob/master/LICENSE"
 
 # Build
 
