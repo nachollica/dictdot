@@ -16,6 +16,7 @@ dev = [
     "mypy>=1.14.1",
     "pytest>=8.3.5",
     "pytest-cov>=5.0.0",
+    "tox>=4.25.0",
 ]
 
 [project.urls]
@@ -50,6 +51,25 @@ omit = [
 show_missing = true
 skip_covered = false
 sort = "Cover"
+
+[tool.tox]
+requires = ["tox>=4", "tox-uv"]
+skip_missing_interpreters = false
+env_list = [
+    "py38",
+    "py39",
+    "py310",
+    "py311",
+    "py312",
+    "py313",
+    "py314",
+]
+
+[tool.tox.env_run_base]
+dependency_groups = ["dev"]
+commands = [
+    ["pytest"],
+]
 
 # Linters
 
