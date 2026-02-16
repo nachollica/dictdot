@@ -1,14 +1,8 @@
-**/*.pyc
-**/*.bak.py
+__pycache__/
+*.bak.py
 
-build/
 dist/
-eggs/
-.eggs/
-*.egg-info/
-*.egg
 
-**/*~
-**/.*
+*~
+.*
 !.gitignore
-!.flake8
