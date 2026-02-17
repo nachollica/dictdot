@@ -1,6 +1,5 @@
 import re
 
-
 # Helper functions.
 
 
@@ -27,8 +26,8 @@ def _build_path(keys):
             if _is_valid_dot_key(x):
                 result += f".{x}"
             else:
-                x = x.replace('"', r"\"")
-                result += f'["{x}"]'
+                x_escaped = x.replace('"', r"\"")
+                result += f'["{x_escaped}"]'
         else:
             result += f"[{x}]"
     return result
@@ -101,7 +100,7 @@ def _find(it, *, key, value, max_depth=None, prev=None):
 # Main class.
 
 
-class dictdot(dict):
+class dictdot(dict):  # noqa: N801
     """
     Python dict accessible by dot. For example:
 
@@ -147,7 +146,9 @@ class dictdot(dict):
         """
         The `_find` function bound to the `dictdot` class. For details about
         the find functionality, try this:
-        >>> from dictdot import _find; help(_find)
+        >>> from dictdot import _find
+        ...
+        ... help(_find)
 
         By default, paths are built into strings that are syntactically valid
         to access `self` by dot notation. If `build_paths` is False, then yield

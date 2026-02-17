@@ -6,7 +6,6 @@ It provides the same nature of a `dict`, plus facilities in notation and a `find
 
 Implemented by overriding some builtin methods of regular Python `dict`, it has no impact in performance or memory footprint.
 
-
 ## Usage
 
 ### Minimal example
@@ -26,9 +25,8 @@ d.bar = [{"baz": 1}]
 assert type(d.bar[0]) is dictdot
 
 # Find elements by key or value.
-assert [".foo", ".bar[0].baz"] == list(d.find(value=1))
+assert list(d.find(value=1)) == [".foo", ".bar[0].baz"]
 ```
-
 
 ### Performance analysis
 
@@ -46,13 +44,12 @@ import time
 
 from dictdot import dictdot
 
-def get_time(old_t=None):
+def get_time(old_t: float) -> float:
     new_t = time.time()
-    if old_t:
-        print(f"Time: {new_t - old_t:.2f} sec\n")
+    print(f"Time: {new_t - old_t:.2f} sec\n")
     return new_t
 
-t = get_time()
+t = time.time()
 
 print("Load data from file.")
 with open("large-file.json") as f:
@@ -65,7 +62,7 @@ data = [dictdot(d) for d in data]
 t = get_time(t)
 # Time: 4.67 sec
 
-print("List all keys.")
+print("Traverse all keys.")
 ks = list(dictdot.find(data))
 print(f"{len(ks)} keys found.")
 t = get_time(t)
@@ -73,7 +70,7 @@ t = get_time(t)
 # Time: 5.53 sec
 
 print("Find values by function.")
-vs = list(dictdot.find(data, value=lambda v: type(v) is str and " dict " in v))
+vs = list(dictdot.find(data, value=lambda v, _: type(v) is str and " dict " in v))
 print(f"{len(vs)} values found.")
 t = get_time(t)
 # 2 values found.
@@ -85,36 +82,30 @@ t = get_time(t)
 # Time: 0.38 sec
 ```
 
-
 ### Finding values
 
 In the example above, the variable `vs` contains paths that represent items within `data`. These items match the condition of being strings, and containing the substring `" dict "` (with trailing spaces). Let's check them:
 
 ```python
-vs[0]
-# '[169].payload.comment.body'
-
+# vs[0] == '[169].payload.comment.body'
 data[169].payload.comment.body
 # "What about making the combined dict a local variable, like...
 ```
 
-
 ### Comparing the notation
 
-Which prefer?
+Which do you prefer?
 
 ```python
-vs[1]
-# '[1275].payload.commits[0].message'
-
-assert data[1275].payload.commits[0].message is \
-    data[1275]["payload"]["commits"][0]["message"]
+# vs[1] == '[1275].payload.commits[0].message'
+assert data[1275]["payload"]["commits"][0]["message"] is \
+    data[1275].payload.commits[0].message
 ```
-
 
 ## Feature summary
 
 - Can initialize `dictdot` the same way as `dict`:
+
     ```python
     a = ["foo", "bar", "baz"]
     b = range(3)
@@ -122,11 +113,13 @@ assert data[1275].payload.commits[0].message is \
     ```
 
 - Access items by dot notation, or as a `dict`:
+
     ```python
     assert d.foo < d["bar"] < d.get("baz")
     ```
 
 - Also when setting an item:
+
     ```python
     d.bar = {
         "fee": 1,
@@ -135,6 +128,7 @@ assert data[1275].payload.commits[0].message is \
     ```
 
 - Convert to regular `dict`:
+
     ```python
     d2 = d.as_dict()
     assert d == d2
@@ -142,15 +136,16 @@ assert data[1275].payload.commits[0].message is \
     ```
 
 - Function to find keys and values nested in the dict structure:
+
     ```python
     # Find every key equal to "foo".
     assert list(d.find(key="foo")) == [".foo"]
 
     # Find every value that bool-evaluates to False.
-    assert list(d.find(value=lambda v: not v)) == [".foo", ".bar.boo"]
+    assert list(d.find(value=lambda v, _: not v)) == [".foo", ".bar.boo"]
 
     # Both key and value must evaluate to True.
     assert list(d.find(key="bar", value=1)) == []
     ```
 
-See the [tests in the source code](https://github.com/nchz/dictdot/blob/master/tests.py) for more details about the behavior and usage.
+See the [tests in the source code](https://github.com/nachollica/dictdot/blob/master/src/tests/test_dictdot.py) for more details.

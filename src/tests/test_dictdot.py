@@ -3,7 +3,7 @@ from io import BytesIO
 
 import pytest
 
-from dictdot import dictdot, _is_valid_dot_key, _build_path
+from dictdot import _build_path, _is_valid_dot_key, dictdot
 
 
 @pytest.fixture
@@ -96,10 +96,10 @@ def test_builtin_attributes(d):
     # Builtin methods are not overridden.
     d.items = "foo"
     assert d["items"] != d.items
-    assert hasattr(d.items, "__call__")
+    assert callable(d.items)
     d._convert = "bar"
     assert d["_convert"] != d._convert
-    assert hasattr(d._convert, "__call__")
+    assert callable(d._convert)
 
 
 def test_nested_dicts(data):
